@@ -235,8 +235,9 @@ BulkWriter.prototype.checkEsConnection = function checkEsConnection(retryLimit) 
 BulkWriter.prototype.ensureIndexTemplate = function ensureIndexTemplate(fulfill, reject) {
   const thiz = this;
 
-  const indexPrefix =
-    typeof thiz.options.indexPrefix === 'function' ? thiz.options.indexPrefix() : thiz.options.indexPrefix;
+  const indexPrefix = typeof thiz.options.indexPrefix === 'function'
+    ? thiz.options.indexPrefix()
+    : thiz.options.indexPrefix;
 
   const { indexTemplate } = thiz.options;
 
